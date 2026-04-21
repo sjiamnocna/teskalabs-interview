@@ -85,6 +85,12 @@
 	},
 
 	"Training": {
-		"Hello, there is nothing here yet!": "Hello, there is nothing here yet!"
+		"Hello, there is nothing here yet!": "Hello, there is nothing here yet!",
+		"Users": "Users",
+		"Username": "Username",
+		"Email": "Email",
+		"Created": "Created",
+		"Last sign in": "Last sign in",
+		"Address": "Address"
 	}
 }

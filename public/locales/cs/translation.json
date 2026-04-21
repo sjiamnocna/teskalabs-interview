@@ -85,6 +85,12 @@
 	},
 
 	"Training": {
-		"Hello, there is nothing here yet!": "Zdravíčko, zatím tu nic není!"
+		"Hello, there is nothing here yet!": "Zdravíčko, zatím tu nic není!",
+		"Users": "Uživatelé",
+		"Username": "Uživatelské jméno",
+		"Email": "Email",
+		"Created": "Vytvořeno",
+		"Last sign in": "Poslední přihlášení",
+		"Address": "Adresa"
 	}
 }
