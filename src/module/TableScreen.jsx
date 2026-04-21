@@ -2,7 +2,7 @@ import React, { useMemo } from 'react';
 import { Link } from 'react-router';
 import { Container } from 'reactstrap';
 import { useTranslation } from 'react-i18next';
-import { DataTableCard2 as DataTable2, DateTime } from 'asab_webui_components';
+import { DataTableCard2, DateTime } from 'asab_webui_components';
 
 const DATA_ENDPOINT = 'https://devtest.teskalabs.com/data';
 
@@ -10,11 +10,12 @@ const DATA_ENDPOINT = 'https://devtest.teskalabs.com/data';
  * Render timestamp
  * 
  * @param {number} value - Timestamp value
+ * @param {Function} t - Translation function
  * @returns {React.ReactNode} - Rendered timestamp
  */
-function renderTimestamp(value) {
+function renderTimestamp(value, t) {
 	if (value == null || value === '') {
-		return '-';
+		return t('General|No data');
 	}
 
 	return <DateTime value={Number(value) * 1000} />;
@@ -23,11 +24,9 @@ function renderTimestamp(value) {
 /**
  * Table screen component
  * 
- * @param {Object} props - Component props
- * @param {Function} props.t - Translation function
  * @returns {React.ReactNode} - Table screen component
  */
-export function TableScreen(props) {
+export function TableScreen() {
 	const { t } = useTranslation();
 	const columns = useMemo(() => ([
 		{
@@ -40,22 +39,29 @@ export function TableScreen(props) {
 		},
 		{
 			title: t('Training|Email'),
-			render: ({ row }) => row.email ?? '-',
+			render: ({ row }) => row.email ?? t('General|No data'),
 		},
 		{
 			title: t('Training|Created'),
-			render: ({ row }) => renderTimestamp(row.created),
+			render: ({ row }) => renderTimestamp(row.created, t),
 		},
 		{
 			title: t('Training|Last sign in'),
-			render: ({ row }) => renderTimestamp(row.last_sign_in),
+			render: ({ row }) => renderTimestamp(row.last_sign_in, t),
 		},
 		{
 			title: t('Training|Address'),
-			render: ({ row }) => row.address ?? '-',
+			render: ({ row }) => row.address ?? t('General|No data'),
 		},
 	]), [t]);
 
+	/**
+	 * Load table rows from API
+	 * 
+	 * @param {Object} input - Loader input
+	 * @param {Object} input.params - DataTable query params
+	 * @returns {Promise<{count: number, rows: Array}>} - Paginated table result
+	 */
 	const loadRows = async ({ params }) => {
 		const query = new URLSearchParams();
 		Object.entries(params || {}).forEach(([key, value]) => {
@@ -66,7 +72,7 @@ export function TableScreen(props) {
 
 		const response = await fetch(`${DATA_ENDPOINT}?${query.toString()}`);
 		if (!response.ok) {
-			throw new Error(`Failed to load table data (${response.status})`);
+			throw new Error(t('Training|Failed to load table data ({{status}})', { status: response.status }));
 		}
 
 		const payload = await response.json();
@@ -78,12 +84,10 @@ export function TableScreen(props) {
 
 	return (
 		<Container className='h-100'>
-			<DataTable2
+			<DataTableCard2
 				header={(
-					<div className="w-100 text-center px-md px-xl">
-						<span
-							className="d-inline-flex align-items-center fw-semibold px-2 py-3"
-						>
+					<div className="w-100 d-flex justify-content-center">
+						<span className="d-inline-flex align-items-center fw-semibold">
 							<i className="bi bi-people-fill me-2" aria-hidden="true" />
 							{t('Training|Users')}
 						</span>

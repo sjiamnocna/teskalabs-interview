@@ -87,10 +87,17 @@
 	"Training": {
 		"Hello, there is nothing here yet!": "Zdravíčko, zatím tu nic není!",
 		"Users": "Uživatelé",
+		"User detail": "Detail uživatele",
+		"Detail": "Detail",
 		"Username": "Uživatelské jméno",
 		"Email": "Email",
 		"Created": "Vytvořeno",
 		"Last sign in": "Poslední přihlášení",
-		"Address": "Adresa"
+		"Address": "Adresa",
+		"Phone number": "Telefonní číslo",
+		"IP address": "IP adresa",
+		"MAC address": "MAC adresa",
+		"Failed to load detail ({{status}})": "Nepodařilo se načíst detail ({{status}})",
+		"Failed to load table data ({{status}})": "Nepodařilo se načíst data tabulky ({{status}})"
 	}
 }

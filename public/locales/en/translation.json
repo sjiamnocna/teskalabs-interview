@@ -87,10 +87,17 @@
 	"Training": {
 		"Hello, there is nothing here yet!": "Hello, there is nothing here yet!",
 		"Users": "Users",
+		"User detail": "User detail",
+		"Detail": "Detail",
 		"Username": "Username",
 		"Email": "Email",
 		"Created": "Created",
 		"Last sign in": "Last sign in",
-		"Address": "Address"
+		"Address": "Address",
+		"Phone number": "Phone number",
+		"IP address": "IP address",
+		"MAC address": "MAC address",
+		"Failed to load detail ({{status}})": "Failed to load detail ({{status}})",
+		"Failed to load table data ({{status}})": "Failed to load table data ({{status}})"
 	}
 }
