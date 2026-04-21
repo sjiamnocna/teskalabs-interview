@@ -2,6 +2,7 @@ import { Module } from "asab_webui_components";
 
 import { TableScreen } from './TableScreen.jsx';
 import { DetailScreen } from './DetailScreen.jsx';
+import { MyPokemonScreen } from './MyPokemonScreen.jsx';
 
 /**
  * Contains router configurations for the application
@@ -30,10 +31,23 @@ export default class TableApplicationModule extends Module {
 			component: DetailScreen,
 		});
 
+		app.Router.addRoute({
+			path: "/my-pokemon",
+			end: false,
+			name: 'Pokemon for today',
+			component: MyPokemonScreen,
+		});
+
 		app.Navigation.addItem({
 			name: "Table",
 			icon: 'bi bi-table',
 			url: "/",
+		});
+
+		app.Navigation.addItem({
+			name: "Pokemon for today",
+			icon: 'bi bi-stars',
+			url: "/my-pokemon",
 		});
 	}
 }

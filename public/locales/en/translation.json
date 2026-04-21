@@ -87,6 +87,13 @@
 	"Training": {
 		"Hello, there is nothing here yet!": "Hello, there is nothing here yet!",
 		"Users": "Users",
+		"My Pokemon": "Pokemon for today",
+		"Pokemon gallery": "Pokemon gallery",
+		"Randomize": "Randomize",
+		"Types": "Types",
+		"Height": "Height",
+		"Weight": "Weight",
+		"Failed to load pokemon data": "Failed to load pokemon data",
 		"User detail": "User detail",
 		"Detail": "Detail",
 		"Username": "Username",
