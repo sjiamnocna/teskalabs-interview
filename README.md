@@ -26,6 +26,13 @@ pnpm start
 pnpm build
 ```
 
+### GitHub Pages via CI
+
+Deployment workflow is configured in:
+`.github/workflows/deploy-pages.yml`
+
+It runs automatically on push to `main` (for example after merge) and publishes the built app to GitHub Pages.
+
 ## The task
 
 This task has 3 parts to be extended/implemented - Table, Detail and your custom screens. The requirement is to extend the Table screen, create a Detail screen for Table screen and build your own custom screen. A plus points are for building & deploying the application that we can examine its functionality.
